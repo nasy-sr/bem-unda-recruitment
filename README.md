@@ -1,4 +1,4 @@
-# Pemilihan Divisi Calon Anggota BEM — UNDA University (Kabinet KITA)
+# Pemilihan Divisi Calon Anggota BEM - UNDA University (Kabinet KITA)
 
 Aplikasi web resmi untuk proses pemilihan divisi calon anggota **Badan Eksekutif Mahasiswa (BEM) Universitas Darwan Ali (UNDA)** periode **Kabinet KITA**.
 

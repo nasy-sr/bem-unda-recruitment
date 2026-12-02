@@ -2,24 +2,18 @@
    VARIABEL DESAIN — TEMA BURGUNDY BEM UNDA (KABINET KITA)
    ========================================================================== */
 :root {
-  /* Burgundy diredam (muted/smoky) agar tidak menyilaukan */
   --bg-top: #23111B;
   --bg-bottom: #14090F;
   --surface: #2D1824;
   --surface-elevated: #381F2D;
   --surface-dark: #1B0E16;
-
-  /* Merah aksen sedikit lebih hangat dan tidak terlalu neon */
   --accent: #C92A3E;
   --accent-hover: #AD2233;
   --accent-soft: rgba(201, 42, 62, 0.16);
-
-  /* Putih lembut (off-white) agar teks tidak berpendar di layar gelap */
   --text-main: #F3EDF0;
   --text-muted: #B8A5B0;
   --border-subtle: rgba(243, 237, 240, 0.12);
   --border-strong: rgba(243, 237, 240, 0.24);
-
   --success: #34D399;
   --warning: #FBBF24;
   --danger-bg: rgba(201, 42, 62, 0.18);

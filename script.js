@@ -3,7 +3,7 @@
    ========================================================================== */
 const CONFIG = {
   // Tempel URL Web App hasil Deploy Google Apps Script di sini
-  SCRIPT_URL: 'https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec',
+  SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwnWfBYJDNJqqnFLJUPdXTNSUiDyHWjn-3iShcl80BpEwaL20f6UypeFhhDuwagWMj0QA/exec',
 
   CABINET_NAME: 'Kabinet KITA',
   PAGE_TITLE: 'PENDAFTARAN CALON ANGGOTA BEM',

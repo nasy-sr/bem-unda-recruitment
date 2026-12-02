@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Calon Anggota BEM — UNDA University</title>
+  <!-- Google Fonts: Oswald untuk judul condensed tegas, Inter untuk teks isi yang bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Motif dekoratif garis vertikal tebal di bagian atas -->
+  <div class="top-accent-bars" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header dengan 3 logo berjajar rapi -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo-row" aria-label="Logo Resmi">
+        <div class="logo-item">
+          <img src="assets/logo-bem.png" alt="Logo BEM UNDA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>BEM UNDA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kabinet.png" alt="Logo Kabinet KITA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kabinet KITA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kemdiktisaintek.png" alt="Logo Kemdiktisaintek" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kemdiktisaintek</span>
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <p class="hero-eyebrow" id="cabinetLabel">KABINET KITA</p>
+        <h1 class="hero-title" id="pageTitle">PENDAFTARAN CALON ANGGOTA BEM</h1>
+        <p class="hero-subtitle">
+          <span class="text-red">UNDA</span> <span class="text-white">UNIVERSITY</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Panel Formulir Bertahap -->
+    <section class="card form-card" id="formSection" aria-label="Formulir Pendaftaran">
+      <!-- Progress Bar Dinamis -->
+      <div class="progress-wrapper" aria-live="polite">
+        <div class="progress-meta">
+          <span class="progress-step-text" id="progressStepText">Langkah 1 dari 5</span>
+          <span class="progress-step-name" id="progressStepName">Data Diri</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressTrack">
+          <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <form id="registrationForm" novalidate>
+        <!-- ==================== LANGKAH 1: DATA DIRI ==================== -->
+        <div class="form-step active" data-step="1">
+          <h2 class="step-heading">1. Data Diri Calon Anggota</h2>
+          <p class="step-desc">Pastikan data yang kamu masukkan sesuai dengan data akademik aktif.</p>
+
+          <div class="form-group">
+            <label for="namaLengkap" class="form-label">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="namaLengkap" name="namaLengkap" class="form-control" placeholder="Contoh: Siti Rahmawati" autocomplete="name" maxlength="120" required>
+            <p class="error-msg" id="err-namaLengkap" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="npm" class="form-label">NPM (Nomor Pokok Mahasiswa) <span class="req">*</span></label>
+            <input type="text" id="npm" name="npm" class="form-control" inputmode="numeric" placeholder="Hanya angka, 8–15 digit" maxlength="15" required>
+            <p class="field-hint">Hanya angka (8 sampai 15 digit). Kamu tetap bisa mendaftar ulang dengan NPM yang sama jika diperlukan.</p>
+            <p class="error-msg" id="err-npm" aria-live="polite"></p>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="prodi" class="form-label">Program Studi <span class="req">*</span></label>
+              <select id="prodi" name="prodi" class="form-control" required>
+                <option value="">-- Pilih Prodi --</option>
+                <option value="Manajemen">Manajemen</option>
+                <option value="Sistem Informasi">Sistem Informasi</option>
+                <option value="Agribisnis">Agribisnis</option>
+                <option value="Agroteknologi">Agroteknologi</option>
+                <option value="Bisnis Digital">Bisnis Digital</option>
+                <option value="Akuntansi Perpajakan">Akuntansi Perpajakan</option>
+              </select>
+              <p class="error-msg" id="err-prodi" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="semester" class="form-label">Semester <span class="req">*</span></label>
+              <select id="semester" name="semester" class="form-control" required>
+                <option value="">-- Pilih Semester --</option>
+                <option value="1">1</option>
+                <option value="3">3</option>
+              </select>
+              <p class="error-msg" id="err-semester" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <fieldset class="form-group option-fieldset">
+              <legend class="form-label">Kelas <span class="req">*</span></legend>
+              <div class="pill-group">
+                <label class="pill-option">
+                  <input type="radio" name="kelas" value="Pagi" required>
+                  <span class="pill-box">Pagi</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="kelas" value="Malam" required>
+                  <span class="pill-box">Malam</span>
+                </label>
+              </div>
+              <p class="error-msg" id="err-kelas" aria-live="polite"></p>
+            </fieldset>
+
+            <fieldset class="form-group option-fieldset">
+              <legend class="form-label">Status Mahasiswa <span class="req">*</span></legend>
+              <div class="pill-group">
+                <label class="pill-option">
+                  <input type="radio" name="statusMahasiswa" value="KIP" required>
+                  <span class="pill-box">KIP</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="statusMahasiswa" value="Mahasiswa Reguler" required>
+                  <span class="pill-box">Mahasiswa Reguler</span>
+                </label>
+              </div>
+              <p class="error-msg" id="err-statusMahasiswa" aria-live="polite"></p>
+            </fieldset>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 2: PILIH DIVISI UTAMA ==================== -->
+        <div class="form-step" data-step="2">
+          <h2 class="step-heading">2. Pilih Divisi Utama</h2>
+          <p class="step-desc">Pilih satu divisi yang paling sesuai dengan minat dan kontribusi yang ingin kamu berikan.</p>
+
+          <fieldset class="form-group option-fieldset">
+            <legend class="sr-only">Daftar Divisi Utama</legend>
+            <!-- Kartu divisi diisi otomatis oleh script.js berdasarkan CONFIG -->
+            <div class="division-grid" id="divisiUtamaGrid"></div>
+            <p class="error-msg" id="err-divisiUtama" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- Sub-pilihan khusus BEM Inti -->
+          <fieldset class="form-group option-fieldset sub-panel" id="posisiUtamaGroup" hidden>
+            <legend class="form-label">Posisi yang dipilih di BEM Inti <span class="req">*</span></legend>
+            <div class="pill-group" id="posisiUtamaOptions"></div>
+            <p class="error-msg" id="err-posisiUtama" aria-live="polite"></p>
+          </fieldset>
+        </div>
+
+        <!-- ==================== LANGKAH 3: ALASAN DIVISI UTAMA ==================== -->
+        <div class="form-step" data-step="3">
+          <h2 class="step-heading">3. Motivasi Divisi Utama</h2>
+          <div class="form-group">
+            <label for="alasanUtama" class="form-label" id="labelAlasanUtama">
+              Kenapa kamu ingin masuk divisi ini? <span class="req">*</span>
+            </label>
+            <textarea id="alasanUtama" name="alasanUtama" class="form-control form-textarea" rows="5" maxlength="1500" placeholder="Ceritakan motivasi, minat, dan kontribusi yang ingin kamu berikan..." required></textarea>
+            <div class="textarea-meta">
+              <span class="field-hint">Minimal 30 karakter</span>
+              <span class="char-counter" id="countAlasanUtama">0 / 30 karakter</span>
+            </div>
+            <p class="error-msg" id="err-alasanUtama" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 4: RENCANA CADANGAN ==================== -->
+        <div class="form-step" data-step="4">
+          <h2 class="step-heading">4. Rencana Cadangan</h2>
+          <p class="step-desc">Ceritakan kesiapanmu dan tentukan divisi pilihan kedua.</p>
+
+          <div class="form-group">
+            <label for="sikapTidakDiterima" class="form-label">
+              Jika kamu tidak diterima di divisi ini, bagaimana sikapmu? <span class="req">*</span>
+            </label>
+            <textarea id="sikapTidakDiterima" name="sikapTidakDiterima" class="form-control form-textarea" rows="4" maxlength="1000" placeholder="Tuliskan sikap dan pandanganmu secara jujur..." required></textarea>
+            <div class="textarea-meta">
+              <span class="field-hint">Minimal 20 karakter</span>
+              <span class="char-counter" id="countSikap">0 / 20 karakter</span>
+            </div>
+            <p class="error-msg" id="err-sikapTidakDiterima" aria-live="polite"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="divisiKedua" class="form-label">
+              Apa divisi pilihan keduamu? <span class="req">*</span>
+            </label>
+            <select id="divisiKedua" name="divisiKedua" class="form-control" required>
+              <option value="">-- Pilih Divisi Kedua --</option>
+            </select>
+            <p class="error-msg" id="err-divisiKedua" aria-live="polite"></p>
+          </div>
+
+          <!-- Sub-pilihan khusus BEM Inti sebagai divisi kedua -->
+          <fieldset class="form-group option-fieldset sub-panel" id="posisiKeduaGroup" hidden>
+            <legend class="form-label">Posisi yang dipilih di BEM Inti (Pilihan Kedua) <span class="req">*</span></legend>
+            <div class="pill-group" id="posisiKeduaOptions"></div>
+            <p class="error-msg" id="err-posisiKedua" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="alasanKedua" class="form-label" id="labelAlasanKedua">
+              Kenapa kamu memilih divisi kedua tersebut? <span class="req">*</span>
+            </label>
+            <textarea id="alasanKedua" name="alasanKedua" class="form-control form-textarea" rows="4" maxlength="1500" placeholder="Jelaskan alasanmu memilih divisi kedua ini..." required></textarea>
+            <div class="textarea-meta">
+              <span class="field-hint">Minimal 30 karakter</span>
+              <span class="char-counter" id="countAlasanKedua">0 / 30 karakter</span>
+            </div>
+            <p class="error-msg" id="err-alasanKedua" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 5: KHUSUS MEDIA & KREATIF ==================== -->
+        <div class="form-step" data-step="media">
+          <h2 class="step-heading">Pertanyaan Khusus Media &amp; Kreatif</h2>
+          <p class="step-desc">Langkah ini muncul karena kamu memilih Media &amp; Kreatif sebagai divisi utama atau pilihan kedua.</p>
+
+          <fieldset class="form-group option-fieldset">
+            <legend class="form-label">
+              Keterampilan relevan dengan divisi yang sudah dikuasai <span class="req">*</span>
+            </legend>
+            <p class="field-hint">Boleh pilih lebih dari satu (minimal pilih satu).</p>
+            <div class="checkbox-stack" id="keterampilanMediaList">
+              <!-- Opsi dirender otomatis dari CONFIG.MEDIA_SKILLS -->
+            </div>
+            <div class="other-skill-wrap" id="otherSkillWrap" hidden>
+              <label for="keterampilanLainnya" class="sr-only">Sebutkan keterampilan lainnya</label>
+              <input type="text" id="keterampilanLainnya" name="keterampilanLainnya" class="form-control" maxlength="150" placeholder="Sebutkan keterampilan lainnya (contoh: Copywriting, Motion Graphics)">
+            </div>
+            <p class="error-msg" id="err-keterampilanMedia" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="form-group option-fieldset">
+            <legend class="form-label">
+              Apakah kamu berpengalaman dalam membuat konten atau dokumentasi acara? <span class="req">*</span>
+            </legend>
+            <div class="pill-group pill-group-vertical">
+              <label class="pill-option">
+                <input type="radio" name="pengalamanKonten" value="Ya, saya berpengalaman">
+                <span class="pill-box">Ya, saya berpengalaman</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="pengalamanKonten" value="Saya belum berpengalaman">
+                <span class="pill-box">Saya belum berpengalaman</span>
+              </label>
+            </div>
+            <p class="error-msg" id="err-pengalamanKonten" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="form-group option-fieldset">
+            <legend class="form-label">
+              Apakah kamu memiliki kamera/alat pendukung dokumentasi lainnya? <span class="req">*</span>
+            </legend>
+            <div class="pill-group">
+              <label class="pill-option">
+                <input type="radio" name="punyaAlat" value="Ya">
+                <span class="pill-box">Ya</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="punyaAlat" value="Tidak">
+                <span class="pill-box">Tidak</span>
+              </label>
+            </div>
+            <p class="error-msg" id="err-punyaAlat" aria-live="polite"></p>
+          </fieldset>
+        </div>
+
+        <!-- ==================== LANGKAH TERAKHIR: KONFIRMASI ==================== -->
+        <div class="form-step" data-step="confirm">
+          <h2 class="step-heading">Ringkasan &amp; Konfirmasi</h2>
+          <p class="step-desc">Periksa kembali seluruh jawabanmu sebelum mengirim. Gunakan tombol Kembali jika ada yang ingin diubah.</p>
+
+          <div class="summary-box" id="summaryContainer"></div>
+
+          <div class="alert-box alert-error" id="submitErrorBox" hidden role="alert"></div>
+        </div>
+
+        <!-- Navigasi Langkah -->
+        <div class="form-nav">
+          <button type="button" class="btn btn-secondary" id="btnPrev" hidden>Kembali</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Lanjut</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmit" hidden>
+            <span class="btn-text">Kirim Pendaftaran</span>
+            <span class="btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== LAYAR SUKSES ==================== -->
+    <section class="card success-card" id="successSection" hidden aria-live="polite">
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+      <h2 class="success-title">PENDAFTARAN BERHASIL TERKIRIM</h2>
+      <p class="success-subtitle">Terima kasih telah mendaftar sebagai calon anggota BEM UNDA. Simpan nomor pendaftaranmu di bawah ini.</p>
+
+      <div class="reg-number-box">
+        <span class="reg-label">Nomor Pendaftaran</span>
+        <strong class="reg-value" id="regNumberDisplay">-</strong>
+      </div>
+
+      <div class="summary-box" id="successSummary"></div>
+
+      <div class="success-actions">
+        <button type="button" class="btn btn-secondary" id="btnRegisterAgain">Isi Formulir Baru</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo-row logo-row-sm" aria-label="Logo Resmi Footer">
+        <div class="logo-item">
+          <img src="assets/logo-bem.png" alt="Logo BEM UNDA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>BEM UNDA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kabinet.png" alt="Logo Kabinet KITA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kabinet KITA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kemdiktisaintek.png" alt="Logo Kemdiktisaintek" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kemdiktisaintek</span>
+        </div>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="mailto:bem@unda.ac.id" id="footerEmail">bem@unda.ac.id</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="https://instagram.com/bemunda_official" target="_blank" rel="noopener noreferrer" id="footerIg">@bemunda_official</a>
+      </div>
+
+      <p class="footer-note">
+        &copy; <span id="footerYear">2026</span> BEM UNDA — Kabinet KITA.
+        <a href="admin.html" class="admin-link">Portal Anggota Divisi</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

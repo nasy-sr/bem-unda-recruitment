@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Anggota Divisi — Pendaftaran BEM UNDA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+  <!-- Motif dekoratif garis vertikal tebal di bagian atas -->
+  <div class="top-accent-bars" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo-row" aria-label="Logo Resmi">
+        <div class="logo-item">
+          <img src="assets/logo-bem.png" alt="Logo BEM UNDA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>BEM UNDA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kabinet.png" alt="Logo Kabinet KITA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kabinet KITA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kemdiktisaintek.png" alt="Logo Kemdiktisaintek" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kemdiktisaintek</span>
+        </div>
+      </div>
+
+      <div class="hero-title-block">
+        <p class="hero-eyebrow" id="cabinetLabel">KABINET KITA — PORTAL DIVISI</p>
+        <h1 class="hero-title">DATA PENDAFTAR CALON ANGGOTA BEM</h1>
+        <p class="hero-subtitle">
+          <span class="text-red">UNDA</span> <span class="text-white">UNIVERSITY</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-wide main-content">
+    <!-- ==================== PANEL LOGIN DIVISI ==================== -->
+    <section class="card login-card" id="loginSection" aria-label="Login Anggota Divisi">
+      <h2 class="step-heading">Login Anggota Divisi</h2>
+      <p class="step-desc">Pilih divisimu dan masukkan sandi divisi untuk melihat data pendaftar pilihan utama.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginDivisi" class="form-label">Pilih Divisi <span class="req">*</span></label>
+          <select id="loginDivisi" name="loginDivisi" class="form-control" required>
+            <option value="">-- Pilih Divisi --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Sandi Divisi <span class="req">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="loginPassword" name="loginPassword" class="form-control" placeholder="Masukkan sandi divisi" autocomplete="current-password" required>
+            <button type="button" class="btn-toggle-pass" id="btnTogglePass" aria-label="Tampilkan atau sembunyikan sandi">Lihat</button>
+          </div>
+        </div>
+
+        <div class="alert-box alert-error" id="loginError" hidden role="alert"></div>
+        <div class="alert-box alert-warning" id="lockoutMsg" hidden role="status"></div>
+
+        <button type="submit" class="btn btn-primary btn-full" id="btnLogin">
+          <span class="btn-text">Masuk ke Dashboard</span>
+          <span class="btn-spinner" hidden aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="back-public-wrap">
+        <a href="index.html" class="text-link">&larr; Kembali ke Formulir Pendaftaran</a>
+      </p>
+    </section>
+
+    <!-- ==================== DASHBOARD ADMIN DIVISI ==================== -->
+    <section id="dashboardSection" hidden aria-label="Dashboard Pendaftar Divisi">
+      <!-- Baris Atas Dashboard -->
+      <div class="card dash-topbar">
+        <div>
+          <span class="dash-badge">DIVISI AKTIF</span>
+          <h2 class="dash-title" id="activeDivisiTitle">-</h2>
+          <p class="dash-meta" id="lastUpdatedText">Memuat data...</p>
+        </div>
+        <div class="dash-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnRefresh">Muat Ulang</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">Unduh CSV</button>
+          <button type="button" class="btn btn-outline-danger btn-sm" id="btnLogout">Logout</button>
+        </div>
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <div class="stats-grid" id="statsGrid" aria-label="Ringkasan Statistik Pendaftar">
+        <!-- Kartu ringkasan dirender oleh admin.js -->
+      </div>
+
+      <!-- Toolbar Pencarian & Filter -->
+      <div class="card filter-panel">
+        <div class="filter-top-row">
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Cari pendaftar</label>
+            <input type="search" id="searchInput" class="form-control" placeholder="Cari nama, NPM, prodi, atau isi alasan...">
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnResetFilter">Reset Filter</button>
+        </div>
+
+        <div class="filter-grid">
+          <div class="filter-item">
+            <label for="filterProdi" class="filter-label">Prodi</label>
+            <select id="filterProdi" class="form-control form-control-sm">
+              <option value="">Semua Prodi</option>
+              <option value="Manajemen">Manajemen</option>
+              <option value="Sistem Informasi">Sistem Informasi</option>
+              <option value="Agribisnis">Agribisnis</option>
+              <option value="Agroteknologi">Agroteknologi</option>
+              <option value="Bisnis Digital">Bisnis Digital</option>
+              <option value="Akuntansi Perpajakan">Akuntansi Perpajakan</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterSemester" class="filter-label">Semester</label>
+            <select id="filterSemester" class="form-control form-control-sm">
+              <option value="">Semua Semester</option>
+              <option value="1">Semester 1</option>
+              <option value="3">Semester 3</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterKelas" class="filter-label">Kelas</label>
+            <select id="filterKelas" class="form-control form-control-sm">
+              <option value="">Semua Kelas</option>
+              <option value="Pagi">Pagi</option>
+              <option value="Malam">Malam</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterStatus" class="filter-label">Status</label>
+            <select id="filterStatus" class="form-control form-control-sm">
+              <option value="">Semua Status</option>
+              <option value="KIP">KIP</option>
+              <option value="Mahasiswa Reguler">Mahasiswa Reguler</option>
+            </select>
+          </div>
+
+          <div class="filter-item">
+            <label for="filterPendaftaranKe" class="filter-label">Pendaftaran ke-</label>
+            <select id="filterPendaftaranKe" class="form-control form-control-sm">
+              <option value="">Semua</option>
+              <option value="1">Pendaftaran ke-1</option>
+              <option value="repeat">Daftar Ulang (ke-2 atau lebih)</option>
+            </select>
+          </div>
+
+          <!-- Filter Khusus BEM Inti -->
+          <div class="filter-item" id="filterPosisiWrap" hidden>
+            <label for="filterPosisi" class="filter-label">Posisi BEM Inti</label>
+            <select id="filterPosisi" class="form-control form-control-sm">
+              <option value="">Semua Posisi</option>
+              <option value="Sekretaris">Sekretaris</option>
+              <option value="Bendahara">Bendahara</option>
+            </select>
+          </div>
+
+          <!-- Filter Khusus Media & Kreatif -->
+          <div class="filter-item media-filter" hidden>
+            <label for="filterMediaSkill" class="filter-label">Keterampilan</label>
+            <select id="filterMediaSkill" class="form-control form-control-sm">
+              <option value="">Semua Keterampilan</option>
+              <option value="Fotografi">Fotografi</option>
+              <option value="Videografi">Videografi</option>
+              <option value="Desain">Desain</option>
+              <option value="Belum punya keterampilan yang relevan">Belum punya</option>
+              <option value="__LAINNYA__">Lainnya</option>
+            </select>
+          </div>
+
+          <div class="filter-item media-filter" hidden>
+            <label for="filterMediaPengalaman" class="filter-label">Pengalaman Konten</label>
+            <select id="filterMediaPengalaman" class="form-control form-control-sm">
+              <option value="">Semua</option>
+              <option value="Ya, saya berpengalaman">Ya, berpengalaman</option>
+              <option value="Saya belum berpengalaman">Belum berpengalaman</option>
+            </select>
+          </div>
+
+          <div class="filter-item media-filter" hidden>
+            <label for="filterMediaAlat" class="filter-label">Punya Kamera/Alat</label>
+            <select id="filterMediaAlat" class="form-control form-control-sm">
+              <option value="">Semua</option>
+              <option value="Ya">Ya</option>
+              <option value="Tidak">Tidak</option>
+            </select>
+          </div>
+
+          <!-- Urutkan untuk tampilan mobile -->
+          <div class="filter-item mobile-sort-wrap">
+            <label for="mobileSort" class="filter-label">Urutkan</label>
+            <select id="mobileSort" class="form-control form-control-sm">
+              <option value="timestamp:desc">Terbaru</option>
+              <option value="timestamp:asc">Terlama</option>
+              <option value="nama:asc">Nama (A-Z)</option>
+              <option value="nama:desc">Nama (Z-A)</option>
+              <option value="pendaftaranKe:desc">Pendaftaran ke- (Tertinggi)</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="result-count" id="resultCountText">Menampilkan 0 pendaftar</p>
+      </div>
+
+      <!-- Tabel Data (PC) & Tampilan Kartu (HP) -->
+      <div class="card table-card">
+        <div class="loading-state" id="loadingState" hidden>
+          <div class="loader-ring" aria-hidden="true"></div>
+          <p>Mengambil data pendaftar dari server...</p>
+        </div>
+
+        <div class="alert-box alert-error" id="dashErrorBox" hidden role="alert"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>Belum ada pendaftar yang sesuai dengan kriteria filter.</p>
+        </div>
+
+        <div class="table-responsive" id="tableWrap">
+          <table class="data-table" id="applicantsTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Pendaftar -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="modalTitle">Detail Pendaftar</h3>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup detail">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseModalFooter">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="logo-row logo-row-sm" aria-label="Logo Resmi Footer">
+        <div class="logo-item">
+          <img src="assets/logo-bem.png" alt="Logo BEM UNDA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>BEM UNDA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kabinet.png" alt="Logo Kabinet KITA" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kabinet KITA</span>
+        </div>
+        <div class="logo-item">
+          <img src="assets/logo-kemdiktisaintek.png" alt="Logo Kemdiktisaintek" class="logo-img" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+          <span class="logo-fallback" hidden>Kemdiktisaintek</span>
+        </div>
+      </div>
+
+      <div class="footer-contacts">
+        <a href="mailto:bem@unda.ac.id" id="footerEmail">bem@unda.ac.id</a>
+        <span class="footer-sep" aria-hidden="true">|</span>
+        <a href="https://instagram.com/bemunda_official" target="_blank" rel="noopener noreferrer" id="footerIg">@bemunda_official</a>
+      </div>
+
+      <p class="footer-note">&copy; <span id="footerYear">2026</span> BEM UNDA — Kabinet KITA.</p>
+    </div>
+  </footer>
+
+  <!-- Memuat script.js terlebih dahulu agar CONFIG terpusat dapat dibaca oleh admin.js -->
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

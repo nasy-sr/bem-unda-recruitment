@@ -1,7 +1,7 @@
 /* ==========================================================================
    VARIABEL DESAIN — TEMA BURGUNDY BEM UNDA (KABINET KITA)
    ========================================================================== */
-::root {
+:root {
   /* Burgundy diredam (muted/smoky) agar tidak menyilaukan */
   --bg-top: #23111B;
   --bg-bottom: #14090F;

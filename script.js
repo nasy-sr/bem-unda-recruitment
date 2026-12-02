@@ -6,7 +6,7 @@ const CONFIG = {
   SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwnWfBYJDNJqqnFLJUPdXTNSUiDyHWjn-3iShcl80BpEwaL20f6UypeFhhDuwagWMj0QA/exec',
 
   CABINET_NAME: 'Kabinet KITA',
-  PAGE_TITLE: 'PENDAFTARAN CALON ANGGOTA BEM',
+  PAGE_TITLE: 'PEMILIHAN DIVISI CALON ANGGOTA BEM',
   EMAIL: 'bem@unda.ac.id',
   INSTAGRAM: '@bemunda_official',
   INSTAGRAM_URL: 'https://instagram.com/bemunda_official',

@@ -1,22 +1,28 @@
 /* ==========================================================================
    VARIABEL DESAIN — TEMA BURGUNDY BEM UNDA (KABINET KITA)
    ========================================================================== */
-:root {
-  --bg-top: #3B0A2A;
-  --bg-bottom: #1F0415;
-  --surface: #5A0F3C;
-  --surface-elevated: #691347;
-  --surface-dark: #2B061E;
-  --accent: #E11D2E;
-  --accent-hover: #C01423;
-  --accent-soft: rgba(225, 29, 46, 0.18);
-  --text-main: #FFFFFF;
-  --text-muted: rgba(255, 255, 255, 0.72);
-  --border-subtle: rgba(255, 255, 255, 0.15);
-  --border-strong: rgba(255, 255, 255, 0.30);
-  --success: #22C55E;
-  --warning: #F59E0B;
-  --danger-bg: rgba(225, 29, 46, 0.22);
+::root {
+  /* Burgundy diredam (muted/smoky) agar tidak menyilaukan */
+  --bg-top: #23111B;
+  --bg-bottom: #14090F;
+  --surface: #2D1824;
+  --surface-elevated: #381F2D;
+  --surface-dark: #1B0E16;
+
+  /* Merah aksen sedikit lebih hangat dan tidak terlalu neon */
+  --accent: #C92A3E;
+  --accent-hover: #AD2233;
+  --accent-soft: rgba(201, 42, 62, 0.16);
+
+  /* Putih lembut (off-white) agar teks tidak berpendar di layar gelap */
+  --text-main: #F3EDF0;
+  --text-muted: #B8A5B0;
+  --border-subtle: rgba(243, 237, 240, 0.12);
+  --border-strong: rgba(243, 237, 240, 0.24);
+
+  --success: #34D399;
+  --warning: #FBBF24;
+  --danger-bg: rgba(201, 42, 62, 0.18);
 
   --font-display: 'Oswald', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,7 +30,7 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
   --transition: 0.2s ease;
 }
 
